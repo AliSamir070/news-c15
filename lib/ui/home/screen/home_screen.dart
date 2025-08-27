@@ -4,7 +4,7 @@ import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/core/resources/AssetsManager.dart';
 import 'package:news_c15/core/resources/StringsManager.dart';
 import 'package:news_c15/model/CategoryModel.dart';
-import 'package:news_c15/ui/home/widgets/CategoryDetailsWidget.dart';
+import 'package:news_c15/ui/home/widgets/CategoryDetails/CategoryDetailsWidget.dart';
 import 'package:news_c15/ui/home/widgets/CustomDrawer.dart';
 import 'package:news_c15/ui/home/widgets/HomeWidget.dart';
 
@@ -17,12 +17,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   CategoryModel? categoryModel;
 
-  @override
-  void initState() {
-    // TODO: implement initState
-    super.initState();
-    ApiManager.getSources("sports");
-  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

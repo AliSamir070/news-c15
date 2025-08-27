@@ -10,19 +10,16 @@ class ApiManager{
     )
   );
 
-  static Future<SourcesResponse?> getSources(String category)async{
+  static Future<SourcesResponse> getSources(String category)async{
     // &category=sports
 
-    try{
-      var response = await dio.get("/v2/top-headlines/sources",queryParameters: {
-        "apiKey":apiKey,
-        "category":category
-      });
-      var sourceResponse = SourcesResponse.fromJson(response.data);
-      return sourceResponse;
-    }catch(error){
-      print(error);
-    }
+    var response = await dio.get("/v2/top-headlines/sources",queryParameters: {
+      "apiKey":apiKey,
+      "category":category
+    });
+    print(response.data);
+    var sourceResponse = SourcesResponse.fromJson(response.data);
+    return sourceResponse;
   }
 
   static Future<ArticlesResponse?> getArticles(String source)async{
