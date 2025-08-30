@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c15/core/resources/StringsManager.dart';
 import 'package:news_c15/model/CategoryModel.dart';
-import 'package:news_c15/ui/home/widgets/CategoryItem.dart';
+
+import 'CategoryDetails/CategoryItem.dart';
 
 class HomeWidget extends StatelessWidget {
   void Function(CategoryModel categoryModel) onCategoryClicked;

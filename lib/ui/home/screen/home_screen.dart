@@ -4,7 +4,7 @@ import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/core/resources/AssetsManager.dart';
 import 'package:news_c15/core/resources/StringsManager.dart';
 import 'package:news_c15/model/CategoryModel.dart';
-import 'package:news_c15/ui/home/widgets/CategoryDetailsWidget.dart';
+import 'package:news_c15/ui/home/widgets/CategoryDetails/CategoryDetailsWidget.dart';
 import 'package:news_c15/ui/home/widgets/CustomDrawer.dart';
 import 'package:news_c15/ui/home/widgets/HomeWidget.dart';
 

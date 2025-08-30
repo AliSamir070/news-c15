@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/model/SourcesResponse/Source.dart';
+import 'package:news_c15/ui/home/widgets/ArticlesList/viewModel/ArticlesViewModel.dart';
 
 import 'ArticleItem.dart';
 
@@ -10,7 +12,29 @@ class ArticlesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
+    return BlocProvider(
+        create: (context) => ArticlesViewModel()..getArticles(source.id!),
+      child: BlocBuilder<ArticlesViewModel,ArticlesStates>(
+        builder: (context, state) {
+          switch(state){
+            case Loading():{
+              return Center(child: CircularProgressIndicator(),);
+            }
+            case Success():{
+              var articles = state.articles;
+              return ListView.separated(
+                  itemBuilder: (context, index) =>ArticleItem(articles[index]) ,
+                  separatorBuilder: (context, index) => SizedBox(height: 16,),
+                  itemCount: articles.length);
+            }
+            case Error():{
+
+              return Center(child: Text(state.errorMessage),);
+            }
+          }
+        },
+      ),
+    )/*FutureBuilder(
         future: ApiManager.getArticles(source.id!),
         builder: (context, snapshot) {
             if(snapshot.connectionState == ConnectionState.waiting){
@@ -29,6 +53,6 @@ class ArticlesWidget extends StatelessWidget {
                 separatorBuilder: (context, index) => SizedBox(height: 16,),
                 itemCount: articles.length);
 
-        },);
+        },)*/;
   }
 }

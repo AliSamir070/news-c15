@@ -4,7 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:news_c15/core/resources/AssetsManager.dart';
 import 'package:news_c15/core/resources/StringsManager.dart';
 
-import '../../../model/CategoryModel.dart';
+import '../../../../model/CategoryModel.dart';
 
 class CategoryItem extends StatelessWidget {
   int index;
