@@ -23,7 +23,7 @@ class CategoryDetailsWidget extends StatelessWidget {
             return Center(child: CircularProgressIndicator(),);
           }
           if(viewModel.errorMessage!=null){
-            return Center(child: Text(viewModel.errorMessage!),);
+            return Center(child: Text(viewModel.errorMessage!,style: Theme.of(context).textTheme.headlineMedium,),);
           }
           List<Source> sources = viewModel.sources??[];
           if(sources.isEmpty){

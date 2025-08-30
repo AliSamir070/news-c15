@@ -20,6 +20,7 @@ class CategoryDetailsViewModel extends ChangeNotifier{
       notifyListeners();
     }catch(e){
       isLoading = false;
+      print(e.toString());
       errorMessage = e.toString();
       notifyListeners();
     }

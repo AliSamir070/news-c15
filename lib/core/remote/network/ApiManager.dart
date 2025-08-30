@@ -6,7 +6,8 @@ import 'package:news_c15/model/SourcesResponse/SourcesResponse.dart';
 class ApiManager{
   static Dio dio = Dio(
     BaseOptions(
-      baseUrl: "https://newsapi.org"
+      baseUrl: "https://newsapi.org",
+      sendTimeout: Duration(seconds: 10)
     )
   );
 
@@ -22,17 +23,13 @@ class ApiManager{
     return sourceResponse;
   }
 
-  static Future<ArticlesResponse?> getArticles(String source)async{
-   try{
-     //?apiKey=d3e16e322c2e4c00b4b4f4967c290a7f
-     var response = await dio.get("/v2/everything",queryParameters: {
-       "sources":source,
-       "apiKey":apiKey
-     });
-     ArticlesResponse articlesResponse = ArticlesResponse.fromJson(response.data);
-     return articlesResponse;
-   }catch(e){
-     print(e);
-   }
+  static Future<ArticlesResponse> getArticles(String source)async{
+    //?apiKey=d3e16e322c2e4c00b4b4f4967c290a7f
+    var response = await dio.get("/v2/everything",queryParameters: {
+      "sources":source,
+      "apiKey":apiKey
+    });
+    ArticlesResponse articlesResponse = ArticlesResponse.fromJson(response.data);
+    return articlesResponse;
   }
 }
