@@ -21,7 +21,6 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    ApiManager.getSources("sports");
   }
   @override
   Widget build(BuildContext context) {

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_c15/core/di/di.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/core/resources/AppConstants.dart';
 import 'package:news_c15/model/CategoryModel.dart';
@@ -15,8 +16,8 @@ class CategoryDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-        create: (context) => CategoryDetailsViewModel()..getSources(categoryModel.id),
+    return BlocProvider(     //field injection
+        create: (context) => getIt.get<CategoryDetailsViewModel>()..getSources(categoryModel.id),
         child:BlocBuilder<CategoryDetailsViewModel,CategoryDetailsStates>(
           builder: (context, state) {
             if(state is Success){

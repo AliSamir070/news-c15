@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
+import 'package:news_c15/data/datasource_impl/ArticlesApiDataSourceImpl.dart';
+import 'package:news_c15/data/repository_impl/ArticlesRepoImpl.dart';
 import 'package:news_c15/model/SourcesResponse/Source.dart';
 import 'package:news_c15/ui/home/widgets/ArticlesList/viewModel/ArticlesViewModel.dart';
 
+import '../../../../core/di/di.dart';
 import 'ArticleItem.dart';
 
 class ArticlesWidget extends StatelessWidget {
@@ -13,7 +16,8 @@ class ArticlesWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-        create: (context) => ArticlesViewModel()..getArticles(source.id!),
+        // DI ??
+        create: (context) => getIt.get<ArticlesViewModel>()..getArticles(source.id!),
       child: BlocBuilder<ArticlesViewModel,ArticlesStates>(
         builder: (context, state) {
           switch(state){

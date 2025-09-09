@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:news_c15/core/di/di.dart';
 import 'package:news_c15/core/resources/AppStyle.dart';
 import 'package:news_c15/core/resources/RoutesManager.dart';
 import 'package:news_c15/ui/home/screen/home_screen.dart';
@@ -9,6 +10,7 @@ import 'core/MyBlocObserver.dart';
 
 void main() {
   Bloc.observer = MyBlocObserver();
+  configureDependencies();
   runApp(const MyApp());
 }
 

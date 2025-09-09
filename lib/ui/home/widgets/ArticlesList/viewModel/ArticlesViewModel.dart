@@ -1,26 +1,30 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:injectable/injectable.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
+import 'package:news_c15/repository/ArticlesRepo.dart';
 
 import '../../../../../model/ArticlesResponse/Article.dart';
-
+@injectable
 class ArticlesViewModel extends Cubit<ArticlesStates>{
-  ArticlesViewModel():super(Loading());
+  @factoryMethod
+  ArticlesViewModel(this.articlesRepo):super(Loading());
+  ArticlesRepo articlesRepo;
   getArticles(String sourceId)async{
-    try{
-      // handle loading
-      emit(Loading());
-      var response = await ApiManager.getArticles(sourceId);
-      if(response.status=="error"){
-        // server error state
-        emit(Error(response.message!));
-      }else{
-        // success articles state
-        emit(Success(response.articles??[]));
-      }
-    }catch(e){
-      // error exception state
-      emit(Error(e.toString()));
-    }
+    // handle loading
+    emit(Loading());
+    var response = await articlesRepo.FetchArticles(sourceId);
+    response.fold((articles){
+emit(Success(articles));
+    }, (error){
+emit(Error(error));
+    });
+    /*if(response.status=="error"){
+      // server error state
+      emit(Error(response.message!));
+    }else{
+      // success articles state
+      emit(Success(response.articles??[]));
+    }*/
   }
 }
 
