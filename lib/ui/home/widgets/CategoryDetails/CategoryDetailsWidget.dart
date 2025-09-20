@@ -5,10 +5,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c15/core/di/di.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/core/resources/AppConstants.dart';
-import 'package:news_c15/model/CategoryModel.dart';
-import 'package:news_c15/model/SourcesResponse/Source.dart';
 import 'package:news_c15/ui/home/widgets/ArticlesList/ArticlesWidget.dart';
 import 'package:news_c15/ui/home/widgets/CategoryDetails/viewModel/CategoryDetailsViewModel.dart';
+
+import '../../../../data/model/CategoryModel.dart';
+import '../../../../data/model/SourcesResponse/Source.dart';
 
 class CategoryDetailsWidget extends StatelessWidget {
   CategoryModel categoryModel;

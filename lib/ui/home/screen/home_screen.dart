@@ -3,10 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/core/resources/AssetsManager.dart';
 import 'package:news_c15/core/resources/StringsManager.dart';
-import 'package:news_c15/model/CategoryModel.dart';
 import 'package:news_c15/ui/home/widgets/CategoryDetails/CategoryDetailsWidget.dart';
 import 'package:news_c15/ui/home/widgets/CustomDrawer.dart';
 import 'package:news_c15/ui/home/widgets/HomeWidget.dart';
+
+import '../../../data/model/CategoryModel.dart';
 
 class HomeScreen extends StatefulWidget {
 

@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c15/data/datasource/ArticlesDataSource.dart';
-import 'package:news_c15/model/ArticlesResponse/Article.dart';
 import 'package:news_c15/repository/ArticlesRepo.dart';
+
+import '../model/ArticlesResponse/Article.dart';
 @Injectable(as: ArticlesRepo)
 class ArticlesRepoImpl extends ArticlesRepo{
   ArticlesDataSource apiImpl;

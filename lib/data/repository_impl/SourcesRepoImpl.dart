@@ -2,8 +2,9 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c15/data/datasource/SourcesDataSource.dart';
 import 'package:news_c15/data/datasource_impl/SourcesDataSourceImpl.dart';
-import 'package:news_c15/model/SourcesResponse/Source.dart';
 import 'package:news_c15/repository/SourcesRepo.dart';
+
+import '../model/SourcesResponse/Source.dart';
 @Injectable(as: SourcesRepo)
 class SourcesRepoImpl extends SourcesRepo{
   SourcesDataSource apiImpl;

@@ -6,7 +6,8 @@ import 'package:news_c15/data/datasource_impl/SourcesDataSourceImpl.dart';
 import 'package:news_c15/data/repository_impl/SourcesRepoImpl.dart';
 import 'package:news_c15/repository/SourcesRepo.dart';
 
-import '../../../../../model/SourcesResponse/Source.dart';
+import '../../../../../data/model/SourcesResponse/Source.dart';
+
 @injectable
 class CategoryDetailsViewModel extends Cubit<CategoryDetailsStates>{
   @factoryMethod

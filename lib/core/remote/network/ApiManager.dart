@@ -2,8 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c15/core/resources/AppConstants.dart';
-import 'package:news_c15/model/ArticlesResponse/ArticlesResponse.dart';
-import 'package:news_c15/model/SourcesResponse/SourcesResponse.dart';
+
+import '../../../data/model/ArticlesResponse/ArticlesResponse.dart';
+import '../../../data/model/SourcesResponse/SourcesResponse.dart';
 
 @singleton
 class ApiManager{

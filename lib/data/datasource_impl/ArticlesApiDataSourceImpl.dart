@@ -2,7 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/data/datasource/ArticlesDataSource.dart';
-import 'package:news_c15/model/ArticlesResponse/Article.dart';
+
+import '../model/ArticlesResponse/Article.dart';
 @Injectable(as:ArticlesDataSource )
 class ArticlesApiDataSourceImpl extends ArticlesDataSource{
   ApiManager apiManager;

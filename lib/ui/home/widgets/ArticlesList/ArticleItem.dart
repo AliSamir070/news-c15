@@ -3,8 +3,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:news_c15/model/ArticlesResponse/Article.dart';
 import 'package:timeago/timeago.dart' as timeago;
+
+import '../../../../data/model/ArticlesResponse/Article.dart';
 
 main() {
   final fifteenAgo = DateTime.now().subtract(Duration(minutes: 15));

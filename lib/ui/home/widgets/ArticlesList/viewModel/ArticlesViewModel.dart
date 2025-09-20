@@ -3,7 +3,8 @@ import 'package:injectable/injectable.dart';
 import 'package:news_c15/core/remote/network/ApiManager.dart';
 import 'package:news_c15/repository/ArticlesRepo.dart';
 
-import '../../../../../model/ArticlesResponse/Article.dart';
+import '../../../../../data/model/ArticlesResponse/Article.dart';
+
 @injectable
 class ArticlesViewModel extends Cubit<ArticlesStates>{
   @factoryMethod
